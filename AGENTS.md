@@ -4,6 +4,8 @@
 
 Showroom estático con 3 demos interactivas de asistentes de WhatsApp (IA) para PG-ONE AI Systems. Cada demo simula un chat real en un mockup de teléfono + un panel lateral que explica el valor comercial paso a paso.
 
+Suma una demo de producto sin chat: `panel-empresas/`, la réplica del panel Maestranza edición Empresas.
+
 Demo pública: https://pgone-demos.vercel.app
 
 ## Marca / naming
@@ -27,9 +29,31 @@ css/styles.css      Estilos base (burbujas de chat, typing dots, quick replies)
 js/app.js           ChatEngine (render de burbujas/quick replies/links) + routing por ?vertical=
 js/tour-engine.js   Panel lateral explicativo (tag/título/desc/métrica)
 js/verticals/       Una clase por vertical, todas con la misma interfaz
+panel-empresas/     Réplica del panel Maestranza edición Empresas (ver abajo)
 supabase/migrations/ Esquema SQL (no se aplica desde acá)
 vercel.json         cleanUrls + trailingSlash
 ```
+
+### `panel-empresas/` — demo del panel (no es una vertical de chat)
+
+Link aislado: **https://pgone-demos.vercel.app/panel-empresas/** (no aparece en el
+showroom ni en `?vertical=`).
+
+- Réplica **estática y navegable** del panel real de Maestranza en edición
+  *Empresas*: sidebar, Dashboard con 8 KPIs, Solicitudes (listado + ficha con
+  autorización trazable, bloqueo y vínculos), Trabajos, Clientes y Ayuda.
+- Fuente de verdad visual: `maestranza-panel/app/panel/(protegido)/*`. Los
+  Tailwind classes se copian tal cual (colores `#0B1630` / `#1B2642` /
+  `#33415F` / `#22E3E6`); el sitio usa Tailwind CDN, el panel usa Tailwind 4.
+- **Cero backend**: `data.js` trae datos ficticios (negocio facility
+  "Austral Facility Services"), los formularios no guardan nada y cada acción
+  muestra un toast "demostración — no se guardó nada".
+- Navegación por hash (`#/dashboard`, `#/solicitudes/<id>`, `#/trabajos`…).
+  Los assets se referencian con rutas absolutas `/panel-empresas/…` a propósito
+  (`cleanUrls` sirve el índice también sin barra final).
+- Si cambia el panel real, hay que re-sincronizar a mano: es una réplica, no un
+  build. No subir datos de clientes reales ni precios internos (repo público).
+
 
 ### Interfaz de una vertical
 
